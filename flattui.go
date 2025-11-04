@@ -19,14 +19,12 @@ type model struct {
 }
 
 func initialModel() model {
+	choices := getApps()
+	commands := getCmds()
 	return model{
 		// Our to-do list is a grocery list
-		choices:  []string{"Steam", "Heroic", "Sober"},
-		commands:  []string{
-			"com.valvesoftware.Steam",
-			"com.heroicgameslauncher.hgl",
-			"org.vinegarhq.Sober"},
-	}
+		choices:  choices,
+		commands:  commands}
 }
 
 func (m model) Init() tea.Cmd {
@@ -75,7 +73,7 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 
 func (m model) View() string {
     // The header
-    s := "\nChoose a flatpak to run!\n\n"
+    s := "\nChoose a flatpak to run\n\n"
 
     // Iterate over our choices
     for i, choice := range m.choices {
@@ -98,9 +96,11 @@ func (m model) View() string {
 }
 
 func main() {
+
     p := tea.NewProgram(initialModel())
     if _, err := p.Run(); err != nil {
         fmt.Printf("Alas, there's been an error: %v", err)
         os.Exit(1)
     }
+    
 }
